@@ -1,0 +1,172 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050510;
+    overflow:hidden;
+    height:100vh;
+    font-family:Arial,sans-serif;
+    color:white;
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:10;
+}
+
+/* GIFT */
+
+.gift{
+    width:220px;
+    height:180px;
+    position:relative;
+    cursor:pointer;
+    margin:auto;
+}
+
+.box{
+    width:220px;
+    height:140px;
+    background:#8a2be2;
+    position:absolute;
+    bottom:0;
+    border-radius:12px;
+    box-shadow:0 0 25px #8a2be2;
+}
+
+.lid{
+    width:240px;
+    height:40px;
+    background:#00ffff;
+    position:absolute;
+    left:-10px;
+    top:0;
+    border-radius:10px;
+    transform-origin:left center;
+    transition:1s;
+    box-shadow:0 0 25px #00ffff;
+}
+
+.open .lid{
+    transform:rotate(-120deg);
+}
+
+.ribbon-v{
+    position:absolute;
+    left:95px;
+    width:30px;
+    height:180px;
+    background:white;
+}
+
+.ribbon-h{
+    position:absolute;
+    top:50px;
+    width:220px;
+    height:30px;
+    background:white;
+}
+
+/* LETTER */
+
+.letter{
+    width:450px;
+    max-width:90vw;
+    margin-top:30px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(0,0,0,.75);
+    border:2px solid #00ffff;
+    box-shadow:0 0 30px #00ffff;
+    opacity:0;
+    transform:translateY(100px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1{
+    color:#00ffff;
+    margin-bottom:15px;
+    text-shadow:0 0 15px #00ffff;
+}
+
+#message{
+    line-height:1.7;
+    font-size:18px;
+}
+
+/* PARTICLES */
+
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#00ffff;
+    box-shadow:0 0 12px #00ffff;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:0.2;
+    }
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* BALLOONS */
+
+.balloon{
+    position:absolute;
+    width:50px;
+    height:70px;
+    border-radius:50%;
+    animation:floatUp 15s linear infinite;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:60px;
+    background:white;
+    top:70px;
+    left:24px;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-200px);
+    }
+}
